@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>食光點唱機｜花蓮太昌・建國美食與私藏地圖轉盤（完全體）</title>
+  <title>食光點唱機｜花蓮太昌・建國美食與私藏地圖轉盤（智慧篩選＋今日天氣版）</title>
   <!-- Google Fonts: Noto Sans TC & Material Symbols Outlined -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 15, 20, 0.62);
+      background: rgba(15, 15, 20, 0.65);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--glass-border);
@@ -70,8 +70,8 @@
       align-items: center;
       gap: 0.6rem;
       font-weight: 900;
-      font-size: 1.15rem;
-      letter-spacing: 0.06em;
+      font-size: 1.12rem;
+      letter-spacing: 0.05em;
     }
 
     .brand-icon {
@@ -81,23 +81,48 @@
       transition: stroke var(--transition-speed) ease;
     }
 
-    /* BGM 控制群組（播放開關 + 音量滑桿） */
-    .bgm-controls {
+    /* 右上控制群組：今日天氣 + BGM */
+    .header-controls {
       display: flex;
       align-items: center;
       gap: 0.65rem;
       flex-wrap: wrap;
     }
 
+    /* 新增：花蓮今日即時天氣小工具 */
+    .weather-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .weather-widget .temp {
+      font-weight: 900;
+      color: var(--accent-color);
+    }
+
+    .weather-widget .tip {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      padding-left: 0.48rem;
+    }
+
     .bgm-toggle-btn {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      padding: 0.45rem 1rem;
+      padding: 0.42rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
@@ -107,7 +132,6 @@
     .bgm-toggle-btn:hover {
       border-color: var(--accent-color);
       box-shadow: 0 0 18px var(--accent-glow);
-      transform: translateY(-1px);
     }
 
     .bgm-toggle-btn.playing {
@@ -118,25 +142,22 @@
     .volume-box {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      padding: 0.42rem 0.8rem;
+      padding: 0.38rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
     }
 
     .volume-slider {
-      width: 72px;
+      width: 64px;
       accent-color: var(--accent-color);
       cursor: pointer;
     }
 
-    /* 跳動音波 SVG */
     .soundwave-svg {
-      width: 22px;
-      height: 16px;
+      width: 20px;
+      height: 15px;
     }
     .wave-bar {
       fill: var(--accent-color);
@@ -160,30 +181,30 @@
     .container {
       position: relative;
       z-index: 5;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 1.65rem 1.25rem 4rem;
+      padding: 1.5rem 1.25rem 4rem;
     }
 
-    /* 餐期波段切換器（5大分類） */
+    /* 餐期波段切換器 */
     .meal-tabs {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.75rem;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
     }
 
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1.15rem;
+      gap: 0.4rem;
+      padding: 0.58rem 1.1rem;
       border-radius: 999px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(12px);
@@ -191,20 +212,15 @@
     }
 
     .tab-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
-      transition: transform 0.3s ease;
     }
 
     .tab-btn:hover {
       color: #fff;
       border-color: var(--accent-color);
       transform: translateY(-2px);
-    }
-
-    .tab-btn:hover svg {
-      transform: scale(1.15);
     }
 
     .tab-btn.active {
@@ -214,11 +230,69 @@
       box-shadow: 0 0 22px var(--accent-glow);
     }
 
-    /* 雙欄主舞台：左側黑膠轉盤 + 右側私藏地圖清單 */
+    /* 新增：三維度智慧篩選器（餓意 / 預算 / 人數） */
+    .smart-filter-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .filter-dimension {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-dim-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-right: 0.2rem;
+    }
+
+    .filter-pill {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-color);
+      color: #111827;
+      border-color: var(--accent-color);
+      font-weight: 700;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* 雙欄主舞台 */
     .stage-grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 2rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.85rem;
       align-items: start;
     }
 
@@ -226,9 +300,13 @@
       .stage-grid {
         grid-template-columns: 1fr;
       }
+      .smart-filter-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
-    /* 轉盤舞台區 */
+    /* 左側轉盤舞台 */
     .wheel-stage {
       display: flex;
       flex-direction: column;
@@ -238,40 +316,38 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-radius: 28px;
-      padding: 2rem 1.5rem;
+      padding: 1.85rem 1.5rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
       position: relative;
+      min-height: 520px;
     }
 
     .stage-subtitle {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-color);
       font-weight: 700;
-      margin-bottom: 0.35rem;
-      transition: color var(--transition-speed) ease;
+      margin-bottom: 0.3rem;
     }
 
     .stage-title {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 900;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
       text-align: center;
     }
 
-    /* 轉盤與指針外框 */
     .wheel-wrapper {
       position: relative;
-      width: min(350px, 80vw);
-      height: min(350px, 80vw);
+      width: min(340px, 78vw);
+      height: min(340px, 78vw);
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.6rem;
     }
 
-    /* 頂部指針 */
     .wheel-pointer {
       position: absolute;
       top: -14px;
@@ -286,7 +362,6 @@
       transition: background-color var(--transition-speed) ease, transform 0.08s ease;
     }
 
-    /* 旋轉盤面 */
     #wheel-canvas {
       width: 100%;
       height: 100%;
@@ -295,11 +370,10 @@
       transition: transform 4.2s cubic-bezier(0.15, 0.88, 0.22, 1);
     }
 
-    /* 中央黑膠唱片軸心 */
     .vinyl-center {
       position: absolute;
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: radial-gradient(circle, #27272a 0%, #09090b 70%);
       border: 3px solid var(--accent-color);
@@ -308,7 +382,6 @@
       align-items: center;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
       pointer-events: none;
-      transition: border-color var(--transition-speed) ease;
     }
 
     .vinyl-center::after {
@@ -317,25 +390,23 @@
       height: 14px;
       border-radius: 50%;
       background: var(--accent-color);
-      transition: background-color var(--transition-speed) ease;
     }
 
-    /* 抽籤主按鈕 */
     .spin-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.95rem 2.2rem;
-      font-size: 1.08rem;
+      padding: 0.92rem 2.1rem;
+      font-size: 1.05rem;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #111827;
       background: var(--accent-color);
       border: none;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 8px 28px var(--accent-glow);
-      transition: transform 0.2s ease, box-shadow 0.3s ease, background-color var(--transition-speed) ease;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
     }
 
     .spin-btn:hover:not(:disabled) {
@@ -343,11 +414,23 @@
     }
 
     .spin-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    /* 轉盤歷史紀錄小籤筒 */
+    /* 篩選結果為空提示 */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      gap: 0.8rem;
+    }
+
+    /* 歷史紀錄小籤筒 */
     .history-bar {
       width: 100%;
       margin-top: 1.4rem;
@@ -383,7 +466,6 @@
       align-items: center;
       gap: 0.3rem;
       text-decoration: none;
-      transition: border-color 0.2s;
     }
 
     .history-chip:hover {
@@ -397,35 +479,34 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-radius: 24px;
-      padding: 1.5rem;
+      padding: 1.4rem;
     }
 
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.7rem;
       border-bottom: 1px solid var(--glass-border);
     }
 
     .panel-header h2 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .reset-btn {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 3px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .reset-btn:hover {
@@ -440,9 +521,8 @@
       background: rgba(0, 0, 0, 0.25);
       padding: 0.55rem 0.85rem;
       border-radius: 12px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
       font-size: 0.84rem;
-      color: var(--text-muted);
     }
 
     .filter-bar label {
@@ -465,10 +545,10 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      max-height: 310px;
+      gap: 0.58rem;
+      max-height: 315px;
       overflow-y: auto;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
       padding-right: 4px;
     }
 
@@ -478,10 +558,9 @@
       align-items: center;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.68rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       border-radius: 14px;
-      font-size: 0.94rem;
-      transition: border-color 0.25s ease;
+      font-size: 0.92rem;
     }
 
     .food-item.super-pick {
@@ -497,14 +576,14 @@
     .food-title-row {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.35rem;
       flex-wrap: wrap;
     }
 
     .badge-tag {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
     }
 
@@ -526,8 +605,16 @@
       border: 1px solid rgba(248, 113, 113, 0.4);
     }
 
+    .dim-chip {
+      font-size: 0.66rem;
+      color: #d6d3d1;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
     .food-item-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 3px;
     }
@@ -548,7 +635,6 @@
       padding: 5px;
       border-radius: 6px;
       text-decoration: none;
-      transition: color 0.2s, background 0.2s;
     }
 
     .icon-action-btn.map-link:hover {
@@ -561,7 +647,6 @@
       background: rgba(248, 113, 113, 0.12);
     }
 
-    /* 新增私房料理表單 */
     .add-form {
       display: flex;
       flex-direction: column;
@@ -570,16 +655,16 @@
 
     .add-row {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .add-input, .add-select {
       background: rgba(0, 0, 0, 0.38);
       border: 1px solid var(--glass-border);
       border-radius: 12px;
-      padding: 0.62rem 0.85rem;
+      padding: 0.55rem 0.75rem;
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       outline: none;
     }
 
@@ -588,20 +673,15 @@
       min-width: 0;
     }
 
-    .add-input:focus, .add-select:focus {
-      border-color: var(--accent-color);
-    }
-
     .add-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid var(--glass-border);
       color: #fff;
-      padding: 0 1rem;
+      padding: 0 0.95rem;
       border-radius: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
     }
 
     .add-btn:hover {
@@ -609,12 +689,12 @@
       color: #111827;
     }
 
-    /* Lightbox 抽中結果毛玻璃彈窗 */
+    /* Lightbox 抽中結果彈窗 */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: flex;
@@ -633,38 +713,35 @@
 
     .result-card {
       width: 100%;
-      max-width: 460px;
-      background: rgba(24, 24, 28, 0.92);
+      max-width: 470px;
+      background: rgba(24, 24, 28, 0.94);
       border: 1px solid var(--accent-color);
       border-radius: 26px;
-      padding: 2rem 1.75rem;
+      padding: 1.9rem 1.65rem;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 35px var(--accent-glow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 35px var(--accent-glow);
       transform: scale(0.92) translateY(15px);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
     }
 
     .modal-overlay.show .result-card {
       transform: scale(1) translateY(0);
     }
 
-    /* CSS clip-path 幾何裁切視覺框 */
     .clipped-hero-badge {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 1rem;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 0.9rem;
       background: linear-gradient(135deg, var(--accent-color), rgba(255, 255, 255, 0.22));
       clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
     }
 
     .clipped-hero-inner {
-      width: 104px;
-      height: 104px;
+      width: 96px;
+      height: 96px;
       background: #18181b;
       clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
       display: flex;
@@ -672,10 +749,9 @@
       align-items: center;
     }
 
-    /* SVG 線條生長動畫印章 */
     .stamp-svg {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
     }
 
     .stamp-path {
@@ -693,58 +769,55 @@
     }
 
     @keyframes drawStroke {
-      to {
-        stroke-dashoffset: 0;
-      }
+      to { stroke-dashoffset: 0; }
     }
 
     .result-tag {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--accent-color);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .result-food-name {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 900;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
     .result-verdict-pill {
       display: inline-block;
-      padding: 0.3rem 0.9rem;
+      padding: 0.28rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.05rem;
     }
 
-    /* Material Symbols 資訊標籤列 */
     .meta-tags {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
       background: rgba(255, 255, 255, 0.05);
       border-radius: 16px;
-      padding: 1rem;
-      margin-bottom: 1.35rem;
+      padding: 0.95rem;
+      margin-bottom: 1.3rem;
       text-align: left;
     }
 
     .meta-row {
       display: flex;
       align-items: flex-start;
-      gap: 0.6rem;
-      font-size: 0.92rem;
+      gap: 0.55rem;
+      font-size: 0.9rem;
       color: #e7e5e4;
       line-height: 1.45;
     }
 
     .meta-row .material-symbols-outlined {
-      font-size: 20px;
+      font-size: 19px;
       color: var(--accent-color);
       margin-top: 1px;
     }
@@ -752,15 +825,15 @@
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.55rem;
       justify-content: center;
     }
 
-    .btn-map, .btn-secondary, .btn-primary {
-      padding: 0.72rem 1.25rem;
+    .btn-map, .btn-share, .btn-secondary, .btn-primary {
+      padding: 0.68rem 1.1rem;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       border: none;
       display: inline-flex;
@@ -770,46 +843,445 @@
       transition: transform 0.2s;
     }
 
-    .btn-map {
+    .btn-map { background: #0ea5e9; color: #fff; }
+    .btn-share { background: #10b981; color: #fff; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .btn-primary { background: var(--accent-color); color: #111827; }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(16, 185, 129, 0.95);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* 新增：花蓮互動式地圖卡片 */
+    .map-section-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 1.4rem;
+      margin-top: 1.85rem;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .map-header h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .locate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .locate-btn:hover {
       background: #0ea5e9;
       color: #fff;
-      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    #hualien-map {
+      width: 100%;
+      height: 360px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 2;
+      background: #18181b;
     }
 
-    .btn-primary {
+    .leaflet-popup-content-wrapper {
+      background: rgba(24, 24, 28, 0.95);
+      color: #fafaf9;
+      border: 1px solid var(--accent-color);
+      border-radius: 14px;
+    }
+
+    .leaflet-popup-tip {
+      background: rgba(24, 24, 28, 0.95);
+    }
+
+    .popup-card {
+      min-width: 170px;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    .popup-card img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .dist-badge {
+      font-size: 0.68rem;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .food-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .food-main-flex {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .result-hero-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* 替代地圖：距離雷達雷達卡片 & 卡片式總覽 */
+    .radar-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .distance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+
+    .dist-card {
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dist-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-color);
+    }
+
+    .dist-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dist-card-body {
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .dist-card-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dist-meter-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 2px 0;
+    }
+
+    .dist-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, var(--accent-color));
+      border-radius: 999px;
+    }
+
+    .dist-card-footer {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+    }
+
+    .dist-nav-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .dist-nav-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 圖片示意與來源聲明 */
+    .photo-disclaimer-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 1rem;
+      opacity: 0.85;
+    }
+
+    .photo-disclaimer-note a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    .photo-disclaimer-note a:hover {
+      text-decoration: underline;
+    }
+
+    .modal-img-caption {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin: -0.65rem 0 0.75rem;
+      text-align: right;
+    }
+
+
+    /* ==========================================
+       UI 視覺精簡版：黑膠復古奢華風（微光暈 + 精緻邊框 + 黑膠紋理）
+       ========================================== */
+    :root {
+      --card-radius: 24px;
+      --surface-bg: rgba(255, 255, 255, 0.065);
+      --surface-border-top: rgba(255, 255, 255, 0.28);
+      --surface-border-side: rgba(255, 255, 255, 0.12);
+      --surface-border-bottom: rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 14, 18, 0.62);
+      --item-bg: rgba(0, 0, 0, 0.28);
+      --pill-bg: rgba(0, 0, 0, 0.32);
+      --card-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+      --font-num: ui-sans-serif, system-ui, -apple-system, 'Noto Sans TC', sans-serif;
+    }
+
+    /* 背景呼吸微光暈 */
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.34;
+      transition: background 0.9s ease, opacity 0.6s ease;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 460px;
+      height: 460px;
+      top: -120px;
+      left: -100px;
       background: var(--accent-color);
-      color: #111827;
     }
 
-    .btn-map:hover, .btn-secondary:hover, .btn-primary:hover {
-      transform: translateY(-2px);
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      bottom: -140px;
+      right: -80px;
+      background: var(--accent-color);
+      opacity: 0.22;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 340px;
+      height: 340px;
+      top: 38%;
+      left: 42%;
+      background: var(--accent-color);
+      opacity: 0.14;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 28px) scale(1.08); }
+    }
+
+    /* 覆寫卡片與導覽列為精緻多層邊框玻璃 */
+    .glass-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--surface-border-side);
+    }
+
+    .smart-filter-card,
+    .wheel-stage,
+    .menu-panel,
+    .map-section-card {
+      background: var(--surface-bg);
+      border-top: 1px solid var(--surface-border-top);
+      border-left: 1px solid var(--surface-border-side);
+      border-right: 1px solid var(--surface-border-side);
+      border-bottom: 1px solid var(--surface-border-bottom);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    /* 強化標題與數字可讀性 */
+    .stage-title {
+      font-size: clamp(1.55rem, 3vw, 1.95rem);
+      letter-spacing: 0.03em;
+    }
+
+    .weather-widget .temp,
+    .dist-badge,
+    #item-count {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-pill {
+      background: var(--pill-bg);
+      border-color: var(--surface-border-side);
+    }
+
+    .food-item,
+    .dist-card {
+      background: var(--item-bg);
+      border-color: var(--surface-border-side);
+    }
+
+    .add-input, .add-select {
+      background: var(--pill-bg);
+      color: var(--text-main);
+      border-color: var(--surface-border-side);
+    }
+
+    /* 黑膠轉盤立體光澤與溝槽感 */
+    .wheel-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 38deg,
+        rgba(255, 255, 255, 0.14) 55deg,
+        transparent 75deg 218deg,
+        rgba(255, 255, 255, 0.12) 235deg,
+        transparent 255deg 360deg
+      );
+      mix-blend-mode: screen;
+    }
+
+    .dist-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .dist-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--accent-color);
     }
   </style>
 </head>
 <body>
 
-  <!-- Canvas 微光粒子背景 -->
+  <!-- Canvas 背景微光粒子 -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
   <!-- 頂部毛玻璃導覽列 -->
   <header class="glass-header">
     <div class="brand">
-      <!-- 極簡線條 SVG：黑膠唱片圖示 -->
       <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"></circle>
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M12 2a10 10 0 0 1 7.07 2.93"></path>
       </svg>
-      <span>食光點唱機｜花蓮太昌・私藏美食地圖</span>
+      <span>食光點唱機｜花蓮私藏地圖</span>
     </div>
 
-    <!-- BGM 電台開關 + 音量調節滑桿 -->
-    <div class="bgm-controls">
+    <div class="header-controls">
+
+      <!-- 新增：花蓮今日即時天氣（串接 Open-Meteo 免費氣象 API） -->
+      <div class="weather-widget" id="weather-widget" title="花蓮市／吉安鄉即時氣象">
+        <span id="weather-icon">🌤️</span>
+        <span>花蓮</span>
+        <span class="temp" id="weather-temp">--°C</span>
+        <span class="tip" id="weather-tip">讀取天氣中...</span>
+      </div>
+
+      <!-- BGM 電台開關 + 音量滑桿 -->
       <button class="bgm-toggle-btn" id="bgm-toggle-btn" title="點擊開啟或暫停氛圍 BGM">
         <svg class="soundwave-svg" viewBox="0 0 24 16" aria-hidden="true">
           <rect class="wave-bar" x="2" y="2" width="3" height="14" rx="1.5"></rect>
@@ -817,13 +1289,11 @@
           <rect class="wave-bar" x="14" y="2" width="3" height="14" rx="1.5"></rect>
           <rect class="wave-bar" x="20" y="2" width="3" height="14" rx="1.5"></rect>
         </svg>
-        <span id="bgm-status-badge" style="color: var(--accent-color);">🔇 點擊開啟 BGM</span>
-        <span style="opacity: 0.4;">|</span>
-        <span id="bgm-label" style="color: var(--text-muted); font-weight: 500;">FM 08:30 · 晨光 Bossa Nova</span>
+        <span id="bgm-status-badge" style="color: var(--accent-color);">🔇 開啟 BGM</span>
       </button>
 
-      <div class="volume-box" title="調整背景音樂與音效音量">
-        <span class="material-symbols-outlined" style="font-size: 17px; color: var(--accent-color);">volume_up</span>
+      <div class="volume-box" title="調整音量">
+        <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-color);">volume_up</span>
         <input type="range" class="volume-slider" id="volume-slider" min="0.2" max="2.2" step="0.1" value="1.2" aria-label="音量大小">
       </div>
     </div>
@@ -833,52 +1303,52 @@
     <!-- 五大花蓮美食波段切換按鈕 -->
     <nav class="meal-tabs" aria-label="選擇用餐時段與類型">
       <button class="tab-btn active" data-meal="breakfast">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
-          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-          <line x1="6" y1="2" x2="6" y2="4"></line>
-          <line x1="10" y1="2" x2="10" y2="4"></line>
-          <line x1="14" y1="2" x2="14" y2="4"></line>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line></svg>
         早餐／早午餐
       </button>
-
       <button class="tab-btn" data-meal="lunch">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2"></path><path d="M12 20v2"></path>
-          <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-          <path d="M2 12h2"></path><path d="M20 12h2"></path>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M2 12h2"></path><path d="M20 12h2"></path></svg>
         午餐飽足系
       </button>
-
       <button class="tab-btn" data-meal="dinner">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-          <path d="M7 2v20"></path>
-          <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
         晚餐／鍋物聚餐
       </button>
-
       <button class="tab-btn" data-meal="cafe">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-          <line x1="6" y1="1" x2="6" y2="4"></line>
-          <line x1="10" y1="1" x2="10" y2="4"></line>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
         甜點／手搖飲料
       </button>
-
       <button class="tab-btn" data-meal="supper">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
         深夜宵夜場
       </button>
     </nav>
+
+    <!-- 全新：三維度智慧篩選器（餓意 / 預算 / 人數） -->
+    <section class="smart-filter-card" aria-label="三維度智慧篩選器">
+      <div class="filter-dimension" data-dim="hunger">
+        <span class="filter-dim-label"><span class="material-symbols-outlined" style="font-size:16px;">local_fire_department</span>餓意</span>
+        <button class="filter-pill active" data-val="all">不限</button>
+        <button class="filter-pill" data-val="light">解饞輕食</button>
+        <button class="filter-pill" data-val="full">正常飽足</button>
+        <button class="filter-pill" data-val="starving">餓到吃土</button>
+      </div>
+
+      <div class="filter-dimension" data-dim="budget">
+        <span class="filter-dim-label"><span class="material-symbols-outlined" style="font-size:16px;">payments</span>預算</span>
+        <button class="filter-pill active" data-val="all">不限</button>
+        <button class="filter-pill" data-val="cheap">月底省錢 $100內</button>
+        <button class="filter-pill" data-val="mid">日常 $100–200</button>
+        <button class="filter-pill" data-val="treat">小奢華 $200+</button>
+      </div>
+
+      <div class="filter-dimension" data-dim="people">
+        <span class="filter-dim-label"><span class="material-symbols-outlined" style="font-size:16px;">group</span>人數</span>
+        <button class="filter-pill active" data-val="all">不限</button>
+        <button class="filter-pill" data-val="solo">一人獨食</button>
+        <button class="filter-pill" data-val="group">2–4人聚餐</button>
+      </div>
+    </section>
 
     <!-- 雙欄主舞台 -->
     <div class="stage-grid">
@@ -887,20 +1357,27 @@
         <span class="stage-subtitle" id="stage-subtitle">HUALIEN MORNING VIBE</span>
         <h1 class="stage-title" id="stage-title">花蓮早安吃哪家？</h1>
 
-        <div class="wheel-wrapper">
-          <div class="wheel-pointer" id="wheel-pointer"></div>
-          <canvas id="wheel-canvas" width="520" height="520"></canvas>
-          <div class="vinyl-center"></div>
+        <div id="wheel-active-area" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+          <div class="wheel-wrapper">
+            <div class="wheel-pointer" id="wheel-pointer"></div>
+            <canvas id="wheel-canvas" width="520" height="520"></canvas>
+            <div class="vinyl-center"></div>
+          </div>
+
+          <button class="spin-btn" id="spin-btn">
+            <span class="material-symbols-outlined">album</span>
+            轉動黑膠決定這一餐
+          </button>
         </div>
 
-        <button class="spin-btn" id="spin-btn">
-          <span class="material-symbols-outlined">album</span>
-          轉動黑膠決定這一餐
-        </button>
+        <div class="empty-state" id="empty-state">
+          <span class="material-symbols-outlined" style="font-size:48px; color: var(--accent-color);">filter_alt_off</span>
+          <p>目前的「餓意／預算／人數」條件太嚴格囉，沒有完全符合的店家！</p>
+          <button class="filter-pill active" id="clear-filters-btn" style="padding: 0.5rem 1.2rem;">一鍵重設篩選條件</button>
+        </div>
 
-        <!-- 轉盤歷史紀錄小籤筒 -->
         <div class="history-bar" id="history-bar" style="display: none;">
-          <span class="history-title">🎲 最近抽中紀錄（點擊可直接開地圖）</span>
+          <span class="history-title">🎲 最近命定紀錄（點擊可直接開地圖）</span>
           <div class="history-chips" id="history-chips"></div>
         </div>
       </section>
@@ -910,11 +1387,11 @@
         <div class="panel-header">
           <h2>
             <span class="material-symbols-outlined" style="color: var(--accent-color);">map</span>
-            花蓮私藏與踩雷圖鑑
+            符合條件的口袋名單
           </h2>
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span id="item-count" style="font-size: 0.85rem; color: var(--text-muted);">8 家</span>
-            <button class="reset-btn" id="reset-data-btn" title="還原為初始預設花蓮名單">還原預設</button>
+          <div style="display: flex; align-items: center; gap: 0.45rem;">
+            <span id="item-count" style="font-size: 0.84rem; color: var(--text-muted);">8 家</span>
+            <button class="reset-btn" id="reset-data-btn">還原預設</button>
           </div>
         </div>
 
@@ -923,43 +1400,54 @@
             <input type="checkbox" id="safe-only-toggle">
             僅顯示「私藏推薦」（過濾雷店）
           </label>
-          <span style="font-size: 0.74rem; color: var(--accent-color);">● 已自動儲存</span>
+          <span style="font-size: 0.72rem; color: var(--accent-color);">● 已自動儲存</span>
         </div>
 
         <ul class="food-list" id="food-list"></ul>
 
-        <!-- 現場新增私藏／踩雷店表單 -->
         <form class="add-form" id="add-form">
           <div class="add-row">
             <input type="text" class="add-input" id="new-food-input" placeholder="新增花蓮店家名稱..." maxlength="16" required>
             <select class="add-select" id="new-food-tier" aria-label="評價等級">
-              <option value="safe">👍 私藏愛店</option>
-              <option value="super">🌟 畢生超推</option>
-              <option value="warn">💣 踩雷警告</option>
+              <option value="safe">👍 私藏</option>
+              <option value="super">🌟 超推</option>
+              <option value="warn">💣 雷店</option>
             </select>
             <button type="submit" class="add-btn">＋ 加入</button>
           </div>
         </form>
       </aside>
     </div>
-  </main>
 
-  <!-- 抽中結果 Lightbox 彈窗 -->
-  <div class="modal-overlay" id="result-modal" role="dialog" aria-modal="true">
-    <div class="result-card">
-      <!-- CSS clip-path 八角裁切徽章 + SVG 線條生長打勾動畫 -->
-      <div class="clipped-hero-badge">
-        <div class="clipped-hero-inner">
-          <svg class="stamp-svg" viewBox="0 0 64 64">
-            <circle class="stamp-path" cx="32" cy="32" r="24"></circle>
-            <path class="stamp-path" d="M21 33 L29 41 L44 24"></path>
-          </svg>
+    <!-- 替代地圖：距離雷達卡片牆（零外部圖資依賴，離線也能看！） -->
+    <section class="map-section-card" aria-label="花蓮美食距離雷達">
+      <div class="map-header">
+        <h2>
+          <span class="material-symbols-outlined" style="color: var(--accent-color);">radar</span>
+          美食距離雷達（依遠近排序・附照片與一鍵導航）
+        </h2>
+        <div class="radar-controls">
+          <span id="location-status" style="font-size:0.78rem; color: var(--text-muted);">目前基準：花蓮太昌／慈濟學區</span>
+          <button class="locate-btn" id="locate-me-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">my_location</span>
+            取得我的即時距離
+          </button>
         </div>
       </div>
+      <div class="distance-grid" id="distance-grid"></div>
+      <div class="photo-disclaimer-note">※ 店家縮圖為餐點情境示意圖，非實際拍攝畫面（圖片來源：<a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a> 免費授權圖庫）</div>
+    </section>
+  </main>
+
+  <!-- 結果彈窗 -->
+  <div class="modal-overlay" id="result-modal" role="dialog" aria-modal="true">
+    <div class="result-card">
+      <img class="result-hero-img" id="result-hero-img" src="" alt="店家美食示意圖">
+      <div class="modal-img-caption">※ 圖片為餐點示意圖（來源：Unsplash）</div>
 
       <span class="result-tag">HUALIEN FOOD MAP · 命定店家</span>
       <h2 class="result-food-name" id="result-food-name">貓語啡早午餐</h2>
-      <div class="result-verdict-pill badge-super" id="result-verdict">🌟 私藏神級超推！閉眼衝就對了</div>
+      <div class="result-verdict-pill badge-super" id="result-verdict">🌟 私藏神級超推！</div>
 
       <div class="meta-tags">
         <div class="meta-row">
@@ -967,29 +1455,80 @@
           <span id="result-location">出沒生活圈：花蓮太昌／建國路周邊</span>
         </div>
         <div class="meta-row">
+          <span class="material-symbols-outlined">directions_walk</span>
+          <span id="result-distance">距離你：計算中...</span>
+        </div>
+        <div class="meta-row">
+          <span class="material-symbols-outlined">tune</span>
+          <span id="result-dims">適合條件：正常飽足 · $100–200 · 1-4人</span>
+        </div>
+        <div class="meta-row">
           <span class="material-symbols-outlined">rate_review</span>
-          <span id="result-note">私房點評：環境超療癒、早午餐拼盤誠意滿滿！</span>
+          <span id="result-note">私房點評：環境超療癒！</span>
         </div>
         <div class="meta-row">
           <span class="material-symbols-outlined">music_note</span>
-          <span id="result-bgm">配餐 BGM：慵懶晨間爵士與貓咪呼嚕聲</span>
+          <span id="result-bgm">配餐 BGM：慵懶晨間爵士</span>
         </div>
       </div>
 
       <div class="modal-actions">
         <a class="btn-map" id="result-map-btn" href="#" target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined" style="font-size: 18px;">near_me</span>
-          Google 地圖導航
+          <span class="material-symbols-outlined" style="font-size: 17px;">near_me</span>
+          地圖導航
         </a>
-        <button class="btn-secondary" id="close-modal-btn">就決定吃這家！</button>
-        <button class="btn-primary" id="respin-btn">重轉一次</button>
+        <button class="btn-share" id="copy-share-btn">
+          <span class="material-symbols-outlined" style="font-size: 17px;">content_copy</span>
+          複製揪團文案
+        </button>
+        <button class="btn-secondary" id="close-modal-btn">關閉</button>
+        <button class="btn-primary" id="respin-btn">再轉一次</button>
       </div>
     </div>
   </div>
 
+  <!-- Toast 通知 -->
+  <div class="toast-msg" id="toast-msg">✅ 已複製揪團文案，快貼到 LINE 群組！</div>
+
   <script>
     // ==========================================
-    // 0. Web Audio API 內建 Lo-Fi BGM 音樂合成器 & 音量控制
+    // 0. 花蓮今日即時天氣（Open-Meteo 免金鑰 API）
+    // ==========================================
+    async function fetchHualienWeather() {
+      const iconEl = document.getElementById("weather-icon");
+      const tempEl = document.getElementById("weather-temp");
+      const tipEl = document.getElementById("weather-tip");
+
+      try {
+        // 花蓮太昌／吉安鄉座標
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=23.9872&longitude=121.6015&current=temperature_2m,weather_code&timezone=Asia%2FTaipei";
+        const res = await fetch(url);
+        const data = await res.json();
+        const temp = Math.round(data.current.temperature_2m);
+        const code = data.current.weather_code;
+
+        let icon = "🌤️";
+        let tip = "微涼適合吃點熱的";
+        if (code === 0 || code === 1) { icon = "☀️"; tip = "好天氣適合出門覓食"; }
+        else if (code === 2 || code === 3) { icon = "☁️"; tip = "舒適多雲剛剛好"; }
+        else if (code >= 51 && code <= 67) { icon = "🌧️"; tip = "下雨天吃鍋或外送吧"; }
+        else if (code >= 80) { icon = "⛈️"; tip = "陣雨注意帶傘"; }
+        else if (temp >= 29) { icon = "🔥"; tip = "炎熱推薦手搖或冰品"; }
+        else if (temp <= 18) { icon = "🧥"; tip = "偏冷超適合六扇門！"; }
+
+        iconEl.textContent = icon;
+        tempEl.textContent = `${temp}°C`;
+        tipEl.textContent = tip;
+      } catch (e) {
+        // 離線或失敗時顯示親切備用文字
+        iconEl.textContent = "🌤️";
+        tempEl.textContent = "花蓮";
+        tipEl.textContent = "今日適合吃好料";
+      }
+    }
+
+    // ==========================================
+    // 1. Web Audio API 內建 Lo-Fi BGM 合成器
     // ==========================================
     class JukeboxAudioEngine {
       constructor() {
@@ -999,80 +1538,19 @@
         this.stepIndex = 0;
         this.currentMood = "breakfast";
         this.masterGainMultiplier = 1.2;
-
         this.moodConfigs = {
-          breakfast: {
-            tempoMs: 1350,
-            wave: "triangle",
-            chords: [
-              [174.61, 220.00, 261.63, 329.63],
-              [164.81, 196.00, 246.94, 293.66],
-              [146.83, 174.61, 220.00, 261.63],
-              [130.81, 164.81, 196.00, 246.94]
-            ],
-            melody: [523.25, 493.88, 440.00, 392.00]
-          },
-          lunch: {
-            tempoMs: 1050,
-            wave: "sine",
-            chords: [
-              [261.63, 329.63, 392.00, 493.88],
-              [220.00, 261.63, 329.63, 392.00],
-              [174.61, 220.00, 261.63, 329.63],
-              [196.00, 246.94, 293.66, 329.63]
-            ],
-            melody: [659.25, 587.33, 523.25, 587.33]
-          },
-          dinner: {
-            tempoMs: 1450,
-            wave: "sine",
-            chords: [
-              [146.83, 220.00, 261.63, 329.63],
-              [196.00, 246.94, 329.63, 440.00],
-              [130.81, 196.00, 246.94, 293.66],
-              [110.00, 164.81, 196.00, 261.63]
-            ],
-            melody: [440.00, 493.88, 523.25, 392.00]
-          },
-          cafe: {
-            tempoMs: 1250,
-            wave: "triangle",
-            chords: [
-              [196.00, 246.94, 293.66, 369.99],
-              [164.81, 196.00, 246.94, 329.63],
-              [130.81, 164.81, 196.00, 246.94],
-              [146.83, 220.00, 246.94, 293.66]
-            ],
-            melody: [587.33, 523.25, 493.88, 440.00]
-          },
-          supper: {
-            tempoMs: 1650,
-            wave: "sine",
-            chords: [
-              [110.00, 164.81, 196.00, 246.94],
-              [87.31, 130.81, 174.61, 220.00],
-              [146.83, 174.61, 220.00, 329.63],
-              [164.81, 207.65, 246.94, 392.00]
-            ],
-            melody: [329.63, 293.66, 261.63, 246.94]
-          }
+          breakfast: { tempoMs: 1350, wave: "triangle", chords: [[174.61, 220, 261.63, 329.63], [164.81, 196, 246.94, 293.66], [146.83, 174.61, 220, 261.63], [130.81, 164.81, 196, 246.94]], melody: [523.25, 493.88, 440, 392] },
+          lunch: { tempoMs: 1050, wave: "sine", chords: [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 329.63]], melody: [659.25, 587.33, 523.25, 587.33] },
+          dinner: { tempoMs: 1450, wave: "sine", chords: [[146.83, 220, 261.63, 329.63], [196, 246.94, 329.63, 440], [130.81, 196, 246.94, 293.66], [110, 164.81, 196, 261.63]], melody: [440, 493.88, 523.25, 392] },
+          cafe: { tempoMs: 1250, wave: "triangle", chords: [[196, 246.94, 293.66, 369.99], [164.81, 196, 246.94, 329.63], [130.81, 164.81, 196, 246.94], [146.83, 220, 246.94, 293.66]], melody: [587.33, 523.25, 493.88, 440] },
+          supper: { tempoMs: 1650, wave: "sine", chords: [[110, 164.81, 196, 246.94], [87.31, 130.81, 174.61, 220], [146.83, 174.61, 220, 329.63], [164.81, 207.65, 246.94, 392]], melody: [329.63, 293.66, 261.63, 246.94] }
         };
       }
-
       ensureContext() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
-        }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === "suspended") this.ctx.resume();
       }
-
-      setVolumeMultiplier(val) {
-        this.masterGainMultiplier = parseFloat(val) || 1.0;
-      }
-
+      setVolumeMultiplier(val) { this.masterGainMultiplier = parseFloat(val) || 1.0; }
       playNote(freq, duration, baseVolume, type = "sine", delay = 0) {
         if (!this.ctx) return;
         const volume = baseVolume * this.masterGainMultiplier;
@@ -1080,103 +1558,51 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         const filter = this.ctx.createBiquadFilter();
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1850, now);
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-
+        filter.type = "lowpass"; filter.frequency.setValueAtTime(1850, now);
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.linearRampToValueAtTime(volume, now + 0.08);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + duration + 0.05);
+        osc.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + duration + 0.05);
       }
-
       scheduleStep() {
         if (!this.isPlaying) return;
         const cfg = this.moodConfigs[this.currentMood];
         const chord = cfg.chords[this.stepIndex % cfg.chords.length];
         const noteDur = cfg.tempoMs / 1000;
-
-        chord.forEach((freq, idx) => {
-          this.playNote(freq, noteDur * 1.15, 0.14, cfg.wave, idx * 0.045);
-        });
-
-        const topNote = cfg.melody[this.stepIndex % cfg.melody.length];
-        this.playNote(topNote, noteDur * 0.85, 0.11, "sine", noteDur * 0.45);
-
+        chord.forEach((freq, idx) => this.playNote(freq, noteDur * 1.15, 0.14, cfg.wave, idx * 0.045));
+        this.playNote(cfg.melody[this.stepIndex % cfg.melody.length], noteDur * 0.85, 0.11, "sine", noteDur * 0.45);
         this.stepIndex++;
         this.timerId = setTimeout(() => this.scheduleStep(), cfg.tempoMs);
       }
-
       toggle() {
         this.ensureContext();
-        if (this.isPlaying) {
-          this.stop();
-        } else {
-          this.start();
-        }
+        if (this.isPlaying) { this.stop(); } else { this.start(); }
         return this.isPlaying;
       }
-
-      start() {
-        this.ensureContext();
-        if (this.isPlaying) return;
-        this.isPlaying = true;
-        this.scheduleStep();
-      }
-
-      stop() {
-        this.isPlaying = false;
-        if (this.timerId) {
-          clearTimeout(this.timerId);
-          this.timerId = null;
-        }
-      }
-
-      setMood(moodKey) {
-        this.currentMood = moodKey;
-        if (this.isPlaying) {
-          clearTimeout(this.timerId);
-          this.scheduleStep();
-        }
-      }
-
+      start() { this.ensureContext(); if (this.isPlaying) return; this.isPlaying = true; this.scheduleStep(); }
+      stop() { this.isPlaying = false; if (this.timerId) { clearTimeout(this.timerId); this.timerId = null; } }
+      setMood(moodKey) { this.currentMood = moodKey; if (this.isPlaying) { clearTimeout(this.timerId); this.scheduleStep(); } }
       playTick() {
-        this.ensureContext();
-        if (!this.ctx) return;
+        this.ensureContext(); if (!this.ctx) return;
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(680, now);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(680, now);
         osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
-
         gain.gain.setValueAtTime(0.24 * this.masterGainMultiplier, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.05);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.05);
       }
-
       playWinChime(isWarning = false) {
         this.ensureContext();
         if (isWarning) {
           this.playNote(311.13, 0.35, 0.22, "sawtooth", 0);
           this.playNote(277.18, 0.55, 0.22, "sawtooth", 0.18);
         } else {
-          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
-            this.playNote(f, 0.65, 0.18, "triangle", i * 0.08);
-          });
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => this.playNote(f, 0.65, 0.18, "triangle", i * 0.08));
         }
       }
     }
@@ -1184,96 +1610,76 @@
     const audioEngine = new JukeboxAudioEngine();
 
     // ==========================================
-    // 1. 花蓮專屬美食＆私藏地圖資料庫（支援 LocalStorage 持久化）
+    // 2. 花蓮美食資料庫（新增 hunger / budget / people 標籤）
     // ==========================================
-    const STORAGE_KEY = "hualien_food_jukebox_v1";
+    const STORAGE_KEY = "hualien_food_jukebox_v6_radar";
+    const LABELS = {
+      hunger: { light: "解饞輕食", full: "正常飽足", starving: "餓到吃土" },
+      budget: { cheap: "$100內", mid: "$100–200", treat: "$200+" },
+      people: { solo: "1人獨食", group: "2–4人聚餐" }
+    };
 
     const DEFAULT_MEAL_DATA = {
       breakfast: {
-        subtitle: "HUALIEN MORNING · 早餐／早午餐",
-        title: "花蓮早安吃哪家？",
-        bgm: "FM 08:30 · 晨光 Bossa Nova 咖啡廳",
-        bgColor: "#1f1a17",
-        accent: "#f59e0b",
-        glow: "rgba(245, 158, 11, 0.35)",
-        particleColor: { r: 251, g: 191, b: 36 },
+        subtitle: "HUALIEN MORNING · 早餐／早午餐", title: "花蓮早安吃哪家？", bgm: "晨光 Bossa Nova 咖啡廳",
+        bgColor: "#1f1a17", accent: "#f59e0b", glow: "rgba(245, 158, 11, 0.35)", particleColor: { r: 251, g: 191, b: 36 },
         sliceColors: ["#292524", "#78350f", "#44403c", "#b45309", "#3f3f46", "#92400e", "#57534e", "#713f12"],
         items: [
-          { name: "貓語啡早午餐", tier: "super", location: "花蓮吉安／市區早午餐圈", note: "私藏神級超推！氛圍滿分、餐點水準超高，沒課必訪。", bgm: "慵懶晨間爵士 Acoustic" },
-          { name: "H&T好食光", tier: "safe", location: "花蓮早午餐熱區", note: "質感早午餐盤，擺盤好看又好拍，開啟美好早晨。", bgm: "輕快 Indie Pop 早安電台" },
-          { name: "按食吃早午餐", tier: "safe", location: "吉安／太昌生活圈", note: "準時報到的安心好味道，選擇豐富不踩雷。", bgm: "City Pop 復古晨間選曲" },
-          { name: "莫尼早餐", tier: "safe", location: "花蓮人氣早午餐店", note: "品項多樣、出餐穩定，早八或悠閒吃都很適合。", bgm: "清新木吉他純音樂" },
-          { name: "早堂早餐", tier: "safe", location: "學區周邊早餐街", note: "大學生日常醒腦好夥伴，銅板價輕鬆解決。", bgm: "輕節奏 Lo-Fi Beats" },
-          { name: "小雞早餐", tier: "safe", location: "太昌／建國路周邊", note: "親切飽足的在地早餐店，蛋餅吐司都很順口。", bgm: "華語民謠不插電" },
-          { name: "吃粗飽早午餐", tier: "safe", location: "吉安／慈濟學區", note: "份量如店名一樣實在，一餐直接飽到下午！", bgm: "活力流行金曲" },
-          { name: "葳森美式早餐", tier: "safe", location: "花蓮美式早午餐圈", note: "想吃美式漢堡、培根薯餅時的過癮首選。", bgm: "美式鄉村搖滾輕電台" }
+          { name: "貓語啡早午餐", tier: "super", hunger: ["full"], budget: ["mid", "treat"], people: ["solo", "group"], location: "花蓮吉安中山路二段195號", note: "中價位質感早午餐！氛圍滿分、餐點水準超高，沒課必訪。", bgm: "慵懶晨間爵士 Acoustic" },
+          { name: "H&T好食光", tier: "safe", hunger: ["full"], budget: ["mid"], people: ["solo", "group"], location: "花蓮早午餐熱區", note: "漢堡吐司 $55–130、湯麵煎餅 $135–165，擺盤好看好拍。", bgm: "輕快 Indie Pop 早安電台" },
+          { name: "按食吃早午餐", tier: "safe", hunger: ["full"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "吉安／太昌生活圈", note: "鐵板麵 $70–90、精緻套餐 $100–140，選擇豐富不踩雷。", bgm: "City Pop 復古晨間選曲" },
+          { name: "莫尼早餐", tier: "safe", hunger: ["light", "full"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "花蓮人氣早午餐店", note: "蛋餅炒麵 $40–80、套餐 $80–160，出餐穩定選擇多。", bgm: "清新木吉他純音樂" },
+          { name: "早堂早餐", tier: "safe", hunger: ["light"], budget: ["cheap"], people: ["solo"], location: "學區周邊早餐街", note: "大學生日常醒腦好夥伴，銅板價輕鬆解決。", bgm: "輕節奏 Lo-Fi Beats" },
+          { name: "小雞早餐", tier: "safe", hunger: ["light", "full"], budget: ["mid"], people: ["solo"], location: "太昌／建國路周邊", note: "漢堡吐司 $70–138、貝果 $65–140，口味豐富順口。", bgm: "華語民謠不插電" },
+          { name: "吃粗飽早午餐", tier: "safe", hunger: ["starving", "full"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "花蓮市富吉路106號", note: "份量如店名一樣實在，一餐直接飽到下午！", bgm: "活力流行金曲" },
+          { name: "葳森美式早餐", tier: "safe", hunger: ["full", "starving"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "花蓮美式早午餐圈", note: "蛋餅 $30 起、美式/德式套餐 $60–144，空間寬敞。", bgm: "美式鄉村搖滾輕電台" }
         ]
       },
       lunch: {
-        subtitle: "HUALIEN NOON · 午餐飽足系",
-        title: "中午要吃哪一味？",
-        bgm: "FM 12:15 · 陽光 Indie Pop 午休電台",
-        bgColor: "#0f2229",
-        accent: "#38bdf8",
-        glow: "rgba(56, 189, 248, 0.35)",
-        particleColor: { r: 125, g: 211, b: 252 },
+        subtitle: "HUALIEN NOON · 午餐飽足系", title: "中午要吃哪一味？", bgm: "陽光 Indie Pop 午休電台",
+        bgColor: "#0f2229", accent: "#38bdf8", glow: "rgba(56, 189, 248, 0.35)", particleColor: { r: 125, g: 211, b: 252 },
         sliceColors: ["#164e63", "#1e3a8a", "#0f766e", "#1d4ed8", "#155e75", "#1e40af"],
         items: [
-          { name: "愛食堂", tier: "safe", location: "太昌／建國路學區", note: "溫馨家常感食堂，午餐想吃熱騰騰飯食的好選擇。", bgm: "日系清新木吉他" },
-          { name: "食午貳食", tier: "safe", location: "花蓮午間覓食圈", note: "文青質感簡餐，口味清爽不油膩。", bgm: "Chillhop 午休節拍" },
-          { name: "達軒便當店", tier: "safe", location: "太昌／學區便當街", note: "主菜大塊、配菜實在，學生族高 CP 值午間救星。", bgm: "熱血台灣獨立樂團" },
-          { name: "采蓁義大利麵", tier: "safe", location: "太昌／建國路周邊", note: "平價大份量義大利麵，醬汁濃郁很受學生歡迎。", bgm: "歐陸小酒館輕爵士" },
-          { name: "八方雲集太昌店", tier: "safe", location: "吉安太昌路", note: "不知道吃什麼時的永遠安全牌，鍋貼水餃配酸辣湯。", bgm: "華語流行精選" },
-          { name: "晨安早午晚餐店", tier: "safe", location: "太昌學區", note: "從早開到晚的全能神店，睡過頭吃早午餐也行！", bgm: "慵懶 Indie Folk" }
+          { name: "愛食堂", tier: "safe", hunger: ["full"], budget: ["mid"], people: ["solo", "group"], location: "太昌／建國路學區", note: "溫馨家常感食堂，午餐想吃熱騰騰飯食的好選擇。", bgm: "日系清新木吉他" },
+          { name: "食午貳食", tier: "safe", hunger: ["full"], budget: ["treat"], people: ["solo", "group"], location: "花蓮午間覓食圈", note: "質感餐盒 $245–306、湯麵 $285，口味清爽不油膩。", bgm: "Chillhop 午休節拍" },
+          { name: "達軒便當店", tier: "safe", hunger: ["starving", "full"], budget: ["mid"], people: ["solo"], location: "太昌／學區便當街", note: "便當 $100–160、炒飯 $110–130，主菜大塊配菜實在。", bgm: "熱血台灣獨立樂團" },
+          { name: "采蓁義大利麵", tier: "safe", hunger: ["full"], budget: ["mid"], people: ["solo", "group"], location: "花蓮市建國路二段468號", note: "平價學區義大利麵，醬汁濃郁很受學生歡迎。", bgm: "歐陸小酒館輕爵士" },
+          { name: "八方雲集太昌店", tier: "safe", hunger: ["light", "full"], budget: ["cheap", "mid"], people: ["solo"], location: "吉安太昌路", note: "Google 地圖 $1–200，鍋貼水餃 $95、湯麵 $65–145。", bgm: "華語流行精選" },
+          { name: "晨安早午晚餐店", tier: "safe", hunger: ["full", "starving"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "花蓮市建國路二段858號", note: "從早開到晚的全能神店，炒麵鐵板麵 $70–110。", bgm: "慵懶 Indie Folk" }
         ]
       },
       dinner: {
-        subtitle: "HUALIEN DINNER · 晚餐＆六扇門鍋物",
-        title: "下課晚餐／聚餐吃什麼？",
-        bgm: "FM 18:45 · 日落 R&B 靈魂樂頻道",
-        bgColor: "#261418",
-        accent: "#fb7185",
-        glow: "rgba(251, 113, 133, 0.35)",
-        particleColor: { r: 253, g: 164, b: 175 },
+        subtitle: "HUALIEN DINNER · 晚餐＆六扇門鍋物", title: "下課晚餐／聚餐吃什麼？", bgm: "日落 R&B 靈魂樂頻道",
+        bgColor: "#261418", accent: "#fb7185", glow: "rgba(251, 113, 133, 0.35)", particleColor: { r: 253, g: 164, b: 175 },
         sliceColors: ["#881337", "#4c0519", "#9f1239", "#701a75", "#831843", "#581c87", "#be123c", "#6b21a8"],
         items: [
-          { name: "六扇門（火鍋）", tier: "super", location: "花蓮人氣百元鍋物", note: "冷氣強、自助吧白飯飲料冰淇淋無限續，聚餐首選！", bgm: "溫暖 R&B 抒情歌" },
-          { name: "媽媽桑小吃店", tier: "safe", location: "太昌／學區巷弄", note: "像回家吃飯一樣親切的炒飯麵與熱炒小吃。", bgm: "懷舊華語經典金曲" },
-          { name: "武藏牛排-太昌店", tier: "safe", location: "吉安太昌路", note: "想大口吃肉＋濃湯麵包吃到飽時的超爽選擇！", bgm: "80年代復古搖滾" },
-          { name: "義麵物語坊", tier: "safe", location: "花蓮學區義式小館", note: "口味多變的平價義大利麵與焗烤，下課聚餐很適合。", bgm: "義式香頌與弦樂" },
-          { name: "台東人", tier: "safe", location: "太昌／建國路周邊", note: "晚餐到宵夜都能救援的在地麵食小吃攤。", bgm: "台灣民謠不插電" },
-          { name: "達軒便當店", tier: "safe", location: "太昌／學區便當街", note: "下課懶得想直接外帶便當回宿舍追劇！", bgm: "Lo-Fi 追劇背景音" },
-          { name: "采蓁義大利麵", tier: "safe", location: "太昌／建國路周邊", note: "晚餐想吃白醬或青醬義大利麵時的穩定口袋名單。", bgm: "都會夜景 Soul 樂" },
-          { name: "八方雲集太昌店", tier: "safe", location: "吉安太昌路", note: "月底省錢或快速解決晚餐的最佳戰友。", bgm: "輕快電子流行樂" }
+          { name: "六扇門（火鍋）", tier: "super", hunger: ["starving", "full"], budget: ["mid", "treat"], people: ["solo", "group"], location: "花蓮人氣百元鍋物", note: "冷氣強、自助吧白飯飲料冰淇淋無限續，聚餐首選！", bgm: "溫暖 R&B 抒情歌" },
+          { name: "媽媽桑小吃店", tier: "safe", hunger: ["full"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "花蓮市節約街45號", note: "像回家吃飯一樣親切的炒飯麵與熱炒小吃。", bgm: "懷舊華語經典金曲" },
+          { name: "武藏牛排-太昌店", tier: "safe", hunger: ["starving"], budget: ["treat"], people: ["group"], location: "花蓮市建國路二段456號", note: "平價牛排＋濃湯麵包吃到飽，大口吃肉超爽！", bgm: "80年代復古搖滾" },
+          { name: "義麵物語坊", tier: "safe", hunger: ["full"], budget: ["mid"], people: ["group"], location: "花蓮學區義式小館", note: "口味多變的平價義大利麵與焗烤，下課聚餐很適合。", bgm: "義式香頌與弦樂" },
+          { name: "台東人", tier: "safe", hunger: ["light", "full"], budget: ["cheap"], people: ["solo"], location: "太昌／建國路周邊", note: "晚餐到宵夜都能救援的在地銅板麵食小吃攤。", bgm: "台灣民謠不插電" },
+          { name: "達軒便當店", tier: "safe", hunger: ["starving", "full"], budget: ["mid"], people: ["solo"], location: "太昌／學區便當街", note: "便當 $100–160，下課懶得想直接外帶回宿舍追劇！", bgm: "Lo-Fi 追劇背景音" },
+          { name: "采蓁義大利麵", tier: "safe", hunger: ["full"], budget: ["mid"], people: ["solo", "group"], location: "花蓮市建國路二段468號", note: "晚餐想吃白醬或青醬義大利麵時的穩定口袋名單。", bgm: "都會夜景 Soul 樂" },
+          { name: "八方雲集太昌店", tier: "safe", hunger: ["light", "full"], budget: ["cheap", "mid"], people: ["solo"], location: "吉安太昌路", note: "Google 地圖 $1–200，月底省錢的最佳戰友。", bgm: "輕快電子流行樂" }
         ]
       },
       cafe: {
-        subtitle: "SWEET & DRINKS · 甜點／手搖飲料",
-        title: "下午茶＆飲料續命轉盤",
-        bgm: "FM 15:20 · 午後微甜 Acoustic 頻道",
-        bgColor: "#14241e",
-        accent: "#34d399",
-        glow: "rgba(52, 211, 153, 0.35)",
-        particleColor: { r: 110, g: 231, b: 183 },
+        subtitle: "SWEET & DRINKS · 甜點／手搖飲料", title: "下午茶＆飲料續命轉盤", bgm: "午後微甜 Acoustic 頻道",
+        bgColor: "#14241e", accent: "#34d399", glow: "rgba(52, 211, 153, 0.35)", particleColor: { r: 110, g: 231, b: 183 },
         sliceColors: ["#064e3b", "#065f46", "#0f766e", "#115e59"],
         items: [
-          { name: "宜家燒仙草", tier: "super", location: "花蓮在地甜品名店", note: "冬天暖胃、夏天吃冰消暑！配料給得超大方。", bgm: "溫暖療癒鋼琴純音樂" },
-          { name: "快樂杯飲料店 Happy Cup", tier: "safe", location: "太昌／學區飲料站", note: "上課提神、配飯必備手搖杯，喝一口就快樂！", bgm: "Tropical Chill 輕節奏" },
-          { name: "貓語啡（午後咖啡時光）", tier: "super", location: "花蓮早午餐／咖啡圈", note: "除了早午餐超推，下午來喝杯咖啡撸貓也超幸福。", bgm: "法式 Bossa Nova" }
+          { name: "宜家燒仙草", tier: "super", hunger: ["light"], budget: ["cheap"], people: ["solo", "group"], location: "花蓮吉安太昌", note: "燒仙草／紅豆湯 $40 起，配料給得超大方。", bgm: "溫暖療癒鋼琴純音樂" },
+          { name: "快樂杯飲料店 Happy Cup", tier: "safe", hunger: ["light"], budget: ["cheap"], people: ["solo"], location: "吉安鄉建國路二段866號", note: "上課提神、配飯必備手搖杯，銅板價喝一口就快樂！", bgm: "Tropical Chill 輕節奏" },
+          { name: "貓語啡（午後咖啡時光）", tier: "super", hunger: ["light"], budget: ["mid", "treat"], people: ["solo", "group"], location: "花蓮吉安中山路二段195號", note: "中價位溫馨咖啡廳，下午來喝杯咖啡撸貓超幸福。", bgm: "法式 Bossa Nova" }
         ]
       },
       supper: {
-        subtitle: "MIDNIGHT HUALIEN · 深夜宵夜場",
-        title: "花蓮深夜罪惡宵夜場",
-        bgm: "FM 00:30 · 霓虹 Lo-Fi 深夜放映室",
-        bgColor: "#0f172a",
-        accent: "#c084fc",
-        glow: "rgba(192, 132, 252, 0.38)",
-        particleColor: { r: 216, g: 180, b: 254 },
+        subtitle: "MIDNIGHT HUALIEN · 深夜宵夜場", title: "花蓮深夜罪惡宵夜場", bgm: "霓虹 Lo-Fi 深夜放映室",
+        bgColor: "#0f172a", accent: "#c084fc", glow: "rgba(192, 132, 252, 0.38)", particleColor: { r: 216, g: 180, b: 254 },
         sliceColors: ["#3b0764", "#1e1b4b", "#4c1d95"],
         items: [
-          { name: "午夜快車宵夜店", tier: "super", location: "太昌／學區深夜食堂", note: "趕報告、夜唱完的深夜救贖！熱騰騰宵夜直接上車。", bgm: "Synthwave 霓虹夜車" },
-          { name: "台東人（深夜場）", tier: "safe", location: "太昌／建國路周邊", note: "半夜肚子餓想吃碗熱麵、切盤小菜的在地好去處。", bgm: "深夜迷幻 Lo-Fi" }
+          { name: "午夜快車宵夜店", tier: "super", hunger: ["full", "starving"], budget: ["cheap", "mid"], people: ["solo", "group"], location: "花蓮市富吉路8號", note: "人均約 $150！蛋餅吐司 $35–80、鍋燒意麵 $115。", bgm: "Synthwave 霓虹夜車" },
+          { name: "台東人（深夜場）", tier: "safe", hunger: ["light", "full"], budget: ["cheap"], people: ["solo"], location: "太昌／建國路周邊", note: "半夜肚子餓想吃碗銅板熱麵、切盤小菜的在地好去處。", bgm: "深夜迷幻 Lo-Fi" }
         ]
       }
     };
@@ -1283,35 +1689,30 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          // 確保結構完整
-          if (parsed && parsed.breakfast && parsed.lunch && parsed.dinner && parsed.cafe && parsed.supper) {
-            return parsed;
-          }
+          if (parsed && parsed.breakfast && parsed.lunch) return parsed;
         }
-      } catch (e) {
-        console.warn("讀取儲存名單失敗，使用預設名單", e);
-      }
+      } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_MEAL_DATA));
     }
 
     function saveMealData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(MEAL_DATA));
-      } catch (e) {
-        console.warn("儲存名單失敗", e);
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(MEAL_DATA)); } catch (e) {}
     }
 
     let MEAL_DATA = loadMealData();
     let currentMealKey = "breakfast";
+    let activeFilters = { hunger: "all", budget: "all", people: "all" };
     let currentRotation = 0;
     let isSpinning = false;
     let safeOnly = false;
     let spinHistory = [];
+    let lastWinningItem = null;
 
     const wheelCanvas = document.getElementById("wheel-canvas");
     const wheelCtx = wheelCanvas.getContext("2d");
     const wheelPointer = document.getElementById("wheel-pointer");
+    const wheelActiveArea = document.getElementById("wheel-active-area");
+    const emptyState = document.getElementById("empty-state");
     const spinBtn = document.getElementById("spin-btn");
     const foodListEl = document.getElementById("food-list");
     const itemCountEl = document.getElementById("item-count");
@@ -1321,83 +1722,236 @@
     const safeOnlyToggle = document.getElementById("safe-only-toggle");
     const historyBar = document.getElementById("history-bar");
     const historyChips = document.getElementById("history-chips");
+    const toastMsg = document.getElementById("toast-msg");
 
-    // BGM 控制與音量滑桿
-    const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
-    const bgmStatusBadge = document.getElementById("bgm-status-badge");
-    const volumeSlider = document.getElementById("volume-slider");
-
-    function updateBgmButtonUI(playing) {
-      bgmToggleBtn.classList.toggle("playing", playing);
-      bgmStatusBadge.textContent = playing ? "🔊 BGM 播放中" : "🔇 點擊開啟 BGM";
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2600);
     }
 
-    bgmToggleBtn.addEventListener("click", () => {
-      const playing = audioEngine.toggle();
-      updateBgmButtonUI(playing);
-    });
-
-    volumeSlider.addEventListener("input", (e) => {
-      audioEngine.setVolumeMultiplier(e.target.value);
-    });
-
-    // 彈窗元素
-    const resultModal = document.getElementById("result-modal");
-    const resultFoodName = document.getElementById("result-food-name");
-    const resultVerdict = document.getElementById("result-verdict");
-    const resultLocation = document.getElementById("result-location");
-    const resultNote = document.getElementById("result-note");
-    const resultBgm = document.getElementById("result-bgm");
-    const resultMapBtn = document.getElementById("result-map-btn");
-
-    // 產生 Google Maps 搜尋連結（自動去除括號備註並加上「花蓮」）
     function buildGoogleMapsUrl(storeName) {
       const cleanName = storeName.replace(/（.*?）/g, "").replace(/\(.*?\)/g, "").trim();
-      const query = encodeURIComponent(`花蓮 ${cleanName}`);
-      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("花蓮 " + cleanName)}`;
     }
 
     function getActiveItems() {
       const all = MEAL_DATA[currentMealKey].items;
-      if (!safeOnly) return all;
-      const filtered = all.filter(item => item.tier !== "warn");
-      return filtered.length > 0 ? filtered : all;
+      return all.filter(item => {
+        if (safeOnly && item.tier === "warn") return false;
+        if (activeFilters.hunger !== "all" && (!item.hunger || !item.hunger.includes(activeFilters.hunger))) return false;
+        if (activeFilters.budget !== "all" && (!item.budget || !item.budget.includes(activeFilters.budget))) return false;
+        if (activeFilters.people !== "all" && (!item.people || !item.people.includes(activeFilters.people))) return false;
+        return true;
+      });
     }
 
+    // 三維度篩選器事件綁定
+    document.querySelectorAll(".filter-dimension").forEach(dimEl => {
+      const dim = dimEl.dataset.dim;
+      dimEl.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          if (isSpinning) return;
+          dimEl.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeFilters[dim] = pill.dataset.val;
+          refreshView();
+        });
+      });
+    });
+
+    document.getElementById("clear-filters-btn").addEventListener("click", () => {
+      activeFilters = { hunger: "all", budget: "all", people: "all" };
+      document.querySelectorAll(".filter-dimension").forEach(dimEl => {
+        dimEl.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.dataset.val === "all"));
+      });
+      refreshView();
+    });
+
+    // BGM 與音量控制
+    const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
+    const bgmStatusBadge = document.getElementById("bgm-status-badge");
+    bgmToggleBtn.addEventListener("click", () => {
+      const playing = audioEngine.toggle();
+      bgmToggleBtn.classList.toggle("playing", playing);
+      bgmStatusBadge.textContent = playing ? "🔊 BGM 播放中" : "🔇 開啟 BGM";
+    });
+    document.getElementById("volume-slider").addEventListener("input", (e) => {
+      audioEngine.setVolumeMultiplier(e.target.value);
+    });
+
+    
     // ==========================================
-    // 2. 繪製黑膠轉盤 Canvas
+    // 3. 店家座標、美食圖片與 Haversine 距離計算
     // ==========================================
-    function drawWheel() {
-      const meal = MEAL_DATA[currentMealKey];
+    // 預設基準點：花蓮太昌／慈濟大學建國校區周邊
+    let userLat = 23.9912;
+    let userLng = 121.5855;
+    let hasUserGPS = false;
+
+    const STORE_META = {
+      "貓語啡早午餐": { lat: 23.9788, lng: 121.5924, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&q=75" },
+      "貓語啡（午後咖啡時光）": { lat: 23.9788, lng: 121.5924, img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=75" },
+      "H&T好食光": { lat: 23.9895, lng: 121.5968, img: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&q=75" },
+      "按食吃早午餐": { lat: 23.9921, lng: 121.5892, img: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=400&q=75" },
+      "莫尼早餐": { lat: 23.9876, lng: 121.5945, img: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=75" },
+      "早堂早餐": { lat: 23.9934, lng: 121.5871, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=75" },
+      "小雞早餐": { lat: 23.9918, lng: 121.5860, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=75" },
+      "吃粗飽早午餐": { lat: 23.9882, lng: 121.5991, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=75" },
+      "葳森美式早餐": { lat: 23.9865, lng: 121.5978, img: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=400&q=75" },
+      "愛食堂": { lat: 23.9904, lng: 121.5842, img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=75" },
+      "食午貳食": { lat: 23.9861, lng: 121.6025, img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=75" },
+      "達軒便當店": { lat: 23.9915, lng: 121.5829, img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=75" },
+      "采蓁義大利麵": { lat: 23.9908, lng: 121.5876, img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=75" },
+      "八方雲集太昌店": { lat: 23.9920, lng: 121.5880, img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&q=75" },
+      "晨安早午晚餐店": { lat: 23.9900, lng: 121.5798, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=75" },
+      "六扇門（火鍋）": { lat: 23.9845, lng: 121.6012, img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=75" },
+      "媽媽桑小吃店": { lat: 23.9772, lng: 121.6068, img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&q=75" },
+      "武藏牛排-太昌店": { lat: 23.9909, lng: 121.5885, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=75" },
+      "義麵物語坊": { lat: 23.9890, lng: 121.5915, img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&q=75" },
+      "台東人": { lat: 23.9917, lng: 121.5868, img: "https://images.unsplash.com/photo-1552611052-33e04de081de?w=400&q=75" },
+      "台東人（深夜場）": { lat: 23.9917, lng: 121.5868, img: "https://images.unsplash.com/photo-1552611052-33e04de081de?w=400&q=75" },
+      "宜家燒仙草": { lat: 23.9923, lng: 121.5850, img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=75" },
+      "快樂杯飲料店 Happy Cup": { lat: 23.9899, lng: 121.5792, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=75" },
+      "午夜快車宵夜店": { lat: 23.9891, lng: 121.6002, img: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&q=75" }
+    };
+
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=75";
+
+    function getStoreMeta(name) {
+      return STORE_META[name] || { lat: 23.9905, lng: 121.5880, img: FALLBACK_IMG };
+    }
+
+    function calcDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDistance(name) {
+      const m = getStoreMeta(name);
+      const km = calcDistanceKm(userLat, userLng, m.lat, m.lng);
+      return km < 1 ? `${Math.round(km * 1000)} 公尺` : `${km.toFixed(1)} 公里`;
+    }
+
+    function initMap() {
+      // 已改用距離雷達卡片牆，不需載入外部地圖圖資
+      updateMapMarkers(getActiveItems());
+    }
+
+    function updateMapMarkers(items) {
+      const grid = document.getElementById("distance-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      if (items.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:1.5rem;">目前條件沒有符合的店家</div>';
+        return;
+      }
+
+      // 依距離由近到遠排序
+      const sorted = [...items].sort((a, b) => {
+        const ma = getStoreMeta(a.name);
+        const mb = getStoreMeta(b.name);
+        return calcDistanceKm(userLat, userLng, ma.lat, ma.lng) - calcDistanceKm(userLat, userLng, mb.lat, mb.lng);
+      });
+
+      const maxDist = 2.5; // 進度條參考上限 (公里)
+      sorted.forEach(item => {
+        const m = getStoreMeta(item.name);
+        const km = calcDistanceKm(userLat, userLng, m.lat, m.lng);
+        const distStr = km < 1 ? `${Math.round(km * 1000)} 公尺` : `${km.toFixed(1)} 公里`;
+        const pct = Math.max(8, Math.min(100, (1 - km / maxDist) * 100));
+        const budgetTxt = item.budget ? LABELS.budget[item.budget[0]] : "$100–200";
+        const tierEmoji = item.tier === "super" ? "🌟" : (item.tier === "warn" ? "💣" : "👍");
+
+        const card = document.createElement("div");
+        card.className = "dist-card";
+        card.innerHTML = `
+          <img src="${m.img}" alt="${item.name}" loading="lazy">
+          <div class="dist-card-body">
+            <div class="dist-card-title">
+              <span>${tierEmoji} ${item.name}</span>
+              <span class="dist-badge">${distStr}</span>
+            </div>
+            <div class="dist-meter-bg" title="離你越近進度條越滿">
+              <div class="dist-meter-fill" style="width:${pct}%"></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${budgetTxt} · ${item.location}</div>
+            <div class="dist-card-footer">
+              <span style="color:#a8a29e;">步行約 ${Math.max(1, Math.round(km * 12))} 分</span>
+              <a class="dist-nav-link" href="${buildGoogleMapsUrl(item.name)}" target="_blank" rel="noopener noreferrer">
+                開啟導航
+                <span class="material-symbols-outlined" style="font-size:14px;">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("locate-me-btn").addEventListener("click", () => {
+      const statusEl = document.getElementById("location-status");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "瀏覽器不支援 GPS 定位";
+        return;
+      }
+      statusEl.textContent = "正在取得你的 GPS 位置...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLat = pos.coords.latitude;
+          userLng = pos.coords.longitude;
+          hasUserGPS = true;
+          statusEl.textContent = "已更新為你的即時 GPS 距離";
+          refreshView();
+          showToast("📍 已更新所有店家的即時距離！");
+        },
+        () => {
+          statusEl.textContent = "未授權定位，維持太昌學區基準";
+          showToast("⚠️ 無法取得定位，維持預設基準點");
+        }
+      );
+    });
+
+    function refreshView() {
       const items = getActiveItems();
+      if (items.length === 0) {
+        wheelActiveArea.style.display = "none";
+        emptyState.style.display = "flex";
+      } else {
+        wheelActiveArea.style.display = "flex";
+        emptyState.style.display = "none";
+      }
+      renderFoodList(items);
+      drawWheel(items);
+      updateMapMarkers(items);
+    }
+
+    // 轉盤繪製（黑膠復古奢華風）
+    function drawWheel(items) {
+      const meal = MEAL_DATA[currentMealKey];
       const count = items.length;
       const cx = wheelCanvas.width / 2;
       const cy = wheelCanvas.height / 2;
       const radius = cx - 8;
-
       wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
       if (count === 0) return;
 
       const arc = (Math.PI * 2) / count;
-
       for (let i = 0; i < count; i++) {
         const startAngle = i * arc - Math.PI / 2;
         const endAngle = startAngle + arc;
-
         wheelCtx.beginPath();
         wheelCtx.moveTo(cx, cy);
         wheelCtx.arc(cx, cy, radius, startAngle, endAngle);
         wheelCtx.closePath();
 
-        if (items[i].tier === "super") {
-          wheelCtx.fillStyle = "#92400e";
-        } else if (items[i].tier === "warn") {
-          wheelCtx.fillStyle = "#7f1d1d";
-        } else {
-          wheelCtx.fillStyle = meal.sliceColors[i % meal.sliceColors.length];
-        }
+        wheelCtx.fillStyle = items[i].tier === "super" ? "#92400e" : (items[i].tier === "warn" ? "#7f1d1d" : meal.sliceColors[i % meal.sliceColors.length]);
         wheelCtx.fill();
-
         wheelCtx.lineWidth = 2;
         wheelCtx.strokeStyle = "rgba(255, 255, 255, 0.2)";
         wheelCtx.stroke();
@@ -1408,68 +1962,60 @@
         wheelCtx.textAlign = "right";
         wheelCtx.fillStyle = items[i].tier === "super" ? "#fef08a" : "#ffffff";
         wheelCtx.font = "bold 17px 'Noto Sans TC', sans-serif";
-
         const prefix = items[i].tier === "super" ? "★ " : (items[i].tier === "warn" ? "⚠ " : "");
-        const rawName = prefix + items[i].name;
-        const label = rawName.length > 10 ? rawName.slice(0, 9) + "…" : rawName;
+        const label = (prefix + items[i].name).length > 10 ? (prefix + items[i].name).slice(0, 9) + "…" : (prefix + items[i].name);
         wheelCtx.fillText(label, radius - 24, 6);
         wheelCtx.restore();
       }
     }
 
-    // ==========================================
-    // 3. 渲染右側花蓮私藏＆踩雷圖鑑
-    // ==========================================
-    function renderFoodList() {
-      const items = getActiveItems();
+    function renderFoodList(items) {
       foodListEl.innerHTML = "";
       itemCountEl.textContent = `${items.length} 家`;
 
       items.forEach((item) => {
         const li = document.createElement("li");
-        const tierClass = item.tier === "super" ? "super-pick" : (item.tier === "warn" ? "warning-pick" : "");
-        li.className = `food-item ${tierClass}`;
+        li.className = `food-item ${item.tier === "super" ? "super-pick" : (item.tier === "warn" ? "warning-pick" : "")}`;
+        const badgeHtml = item.tier === "super"
+          ? `<span class="badge-tag badge-super">🌟 超推</span>`
+          : (item.tier === "warn" ? `<span class="badge-tag badge-warn">💣 雷店</span>` : `<span class="badge-tag badge-safe">私藏</span>`);
 
-        let badgeHtml = `<span class="badge-tag badge-safe">私藏愛店</span>`;
-        if (item.tier === "super") {
-          badgeHtml = `<span class="badge-tag badge-super">🌟 畢生超推</span>`;
-        } else if (item.tier === "warn") {
-          badgeHtml = `<span class="badge-tag badge-warn">💣 踩雷警告</span>`;
-        }
+        const budgetTxt = item.budget ? LABELS.budget[item.budget[0]] : "$100–200";
+        const peopleTxt = item.people && item.people.length === 2 ? "1-4人" : (item.people && item.people[0] === "solo" ? "1人" : "聚餐");
 
-        const mapUrl = buildGoogleMapsUrl(item.name);
-
+        const sMeta = getStoreMeta(item.name);
+        const distTxt = formatDistance(item.name);
         li.innerHTML = `
-          <div>
-            <div class="food-title-row">
-              <span style="font-weight: 700;">${item.name}</span>
-              ${badgeHtml}
+          <div class="food-main-flex">
+            <img class="food-thumb" src="${sMeta.img}" alt="${item.name}">
+            <div>
+              <div class="food-title-row">
+                <span style="font-weight:700;">${item.name}</span>
+                ${badgeHtml}
+                <span class="dim-chip">${budgetTxt}</span>
+                <span class="dim-chip">${peopleTxt}</span>
+                <span class="dist-badge">📍 ${distTxt}</span>
+              </div>
+              <div class="food-item-meta">${item.location} · ${item.note}</div>
             </div>
-            <div class="food-item-meta">${item.location} · ${item.note}</div>
           </div>
           <div class="item-actions">
-            <a class="icon-action-btn map-link" href="${mapUrl}" target="_blank" rel="noopener noreferrer" title="在 Google 地圖查看 ${item.name}">
-              <span class="material-symbols-outlined" style="font-size: 18px;">location_on</span>
+            <a class="icon-action-btn map-link" href="${buildGoogleMapsUrl(item.name)}" target="_blank" rel="noopener noreferrer" title="Google 地圖">
+              <span class="material-symbols-outlined" style="font-size:18px;">location_on</span>
             </a>
-            <button class="icon-action-btn delete-btn" title="從本次轉盤移除" aria-label="移除 ${item.name}">
-              <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+            <button class="icon-action-btn delete-btn" title="移除">
+              <span class="material-symbols-outlined" style="font-size:18px;">close</span>
             </button>
           </div>
         `;
-
         li.querySelector(".delete-btn").addEventListener("click", () => {
           const allItems = MEAL_DATA[currentMealKey].items;
-          if (allItems.length <= 2) {
-            alert("轉盤至少需要保留 2 家店喔！");
-            return;
-          }
-          const realIdx = allItems.indexOf(item);
-          if (realIdx > -1) allItems.splice(realIdx, 1);
+          if (allItems.length <= 2) return alert("至少需要保留 2 家店喔！");
+          const idx = allItems.indexOf(item);
+          if (idx > -1) allItems.splice(idx, 1);
           saveMealData();
-          renderFoodList();
-          drawWheel();
+          refreshView();
         });
-
         foodListEl.appendChild(li);
       });
     }
@@ -1477,18 +2023,15 @@
     function recordSpinHistory(item) {
       spinHistory.unshift(item);
       if (spinHistory.length > 3) spinHistory.pop();
-
       historyBar.style.display = "flex";
       historyChips.innerHTML = "";
       spinHistory.forEach((h, idx) => {
-        const icon = h.tier === "super" ? "🌟" : (h.tier === "warn" ? "💣" : "📍");
         const a = document.createElement("a");
         a.className = "history-chip";
         a.href = buildGoogleMapsUrl(h.name);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.title = "點擊開啟 Google 地圖導航";
-        a.textContent = `#${idx + 1} ${icon} ${h.name}`;
+        a.textContent = `#${idx + 1} ${h.tier === "super" ? "🌟" : (h.tier === "warn" ? "💣" : "📍")} ${h.name}`;
         historyChips.appendChild(a);
       });
     }
@@ -1497,86 +2040,55 @@
       if (isSpinning) return;
       currentMealKey = mealKey;
       const meal = MEAL_DATA[mealKey];
-
       document.documentElement.style.setProperty("--bg-color", meal.bgColor);
       document.documentElement.style.setProperty("--accent-color", meal.accent);
       document.documentElement.style.setProperty("--accent-glow", meal.glow);
-
       document.getElementById("stage-subtitle").textContent = meal.subtitle;
       document.getElementById("stage-title").textContent = meal.title;
-      document.getElementById("bgm-label").textContent = meal.bgm;
-
       audioEngine.setMood(mealKey);
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.meal === mealKey);
-      });
-
-      renderFoodList();
-      drawWheel();
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.meal === mealKey));
+      refreshView();
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchMeal(btn.dataset.meal));
-    });
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchMeal(btn.dataset.meal)));
+    safeOnlyToggle.addEventListener("change", (e) => { safeOnly = e.target.checked; refreshView(); });
 
-    safeOnlyToggle.addEventListener("change", (e) => {
-      safeOnly = e.target.checked;
-      renderFoodList();
-      drawWheel();
-    });
-
-    // 還原預設名單
     document.getElementById("reset-data-btn").addEventListener("click", () => {
-      if (confirm("確定要將所有時段的店家名單還原為初始預設值嗎？")) {
+      if (confirm("確定要還原為初始預設花蓮名單嗎？")) {
         localStorage.removeItem(STORAGE_KEY);
         MEAL_DATA = JSON.parse(JSON.stringify(DEFAULT_MEAL_DATA));
-        renderFoodList();
-        drawWheel();
+        refreshView();
       }
     });
 
-    // 新增自訂花蓮店家（自動儲存至 localStorage）
     addForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const val = newFoodInput.value.trim();
       if (!val) return;
       const tier = newFoodTier.value;
-      const noteMap = {
-        super: "現場追加的畢生必吃神店！",
-        safe: "口袋名單新收錄的安心好店。",
-        warn: "⚠️ 警告：群眾回報踩雷預警店家，請三思！"
-      };
-
+      const noteMap = { super: "現場追加的畢生必吃神店！", safe: "口袋名單新收錄的安心好店。", warn: "⚠️ 踩雷預警店家，請三思！" };
       MEAL_DATA[currentMealKey].items.push({
-        name: val,
-        tier: tier,
-        location: "花蓮在地生活圈（自訂收錄）",
+        name: val, tier,
+        hunger: ["light", "full", "starving"],
+        budget: ["cheap", "mid", "treat"],
+        people: ["solo", "group"],
+        location: "花蓮在地生活圈（自訂）",
         note: noteMap[tier],
-        bgm: MEAL_DATA[currentMealKey].bgm.split("·")[1]?.trim() || "專屬心情歌單"
+        bgm: MEAL_DATA[currentMealKey].bgm
       });
       newFoodInput.value = "";
       saveMealData();
-      renderFoodList();
-      drawWheel();
+      refreshView();
     });
 
-    // ==========================================
-    // 4. 轉盤旋轉、物理撥片音效與結果判定
-    // ==========================================
+    // 轉盤旋轉
     function triggerTickSequence() {
-      const tickDelays = [
-        60, 130, 210, 300, 400, 510, 630, 760, 910, 1080,
-        1270, 1480, 1720, 1990, 2290, 2630, 3020, 3480, 3980
-      ];
-      tickDelays.forEach((ms) => {
+      [60, 130, 210, 300, 400, 510, 630, 760, 910, 1080, 1270, 1480, 1720, 1990, 2290, 2630, 3020, 3480, 3980].forEach(ms => {
         setTimeout(() => {
           if (!isSpinning) return;
           audioEngine.playTick();
           wheelPointer.style.transform = "translateX(-50%) rotate(-14deg)";
-          setTimeout(() => {
-            wheelPointer.style.transform = "translateX(-50%) rotate(0deg)";
-          }, 55);
+          setTimeout(() => wheelPointer.style.transform = "translateX(-50%) rotate(0deg)", 55);
         }, ms);
       });
     }
@@ -1584,23 +2096,14 @@
     function spinWheel() {
       const items = getActiveItems();
       if (isSpinning || items.length === 0) return;
-
       isSpinning = true;
       spinBtn.disabled = true;
-
-      const extraSpins = 360 * (5 + Math.floor(Math.random() * 4));
-      const randomDeg = Math.floor(Math.random() * 360);
-      currentRotation += extraSpins + randomDeg;
-
+      currentRotation += 360 * (5 + Math.floor(Math.random() * 4)) + Math.floor(Math.random() * 360);
       wheelCanvas.style.transform = `rotate(${currentRotation}deg)`;
       triggerTickSequence();
-
       setTimeout(() => {
         const normalizedDeg = (360 - (currentRotation % 360)) % 360;
-        const sliceDeg = 360 / items.length;
-        const winningIndex = Math.floor(normalizedDeg / sliceDeg) % items.length;
-        const winner = items[winningIndex];
-
+        const winner = items[Math.floor(normalizedDeg / (360 / items.length)) % items.length];
         audioEngine.playWinChime(winner.tier === "warn");
         recordSpinHistory(winner);
         showResultModal(winner);
@@ -1609,88 +2112,82 @@
       }, 4250);
     }
 
+    const resultModal = document.getElementById("result-modal");
     function showResultModal(item) {
-      resultFoodName.textContent = item.name;
-      resultLocation.textContent = `出沒生活圈：${item.location}`;
-      resultNote.textContent = `私房點評：${item.note}`;
-      resultBgm.textContent = `配餐 BGM：${item.bgm}`;
-      resultMapBtn.href = buildGoogleMapsUrl(item.name);
+      lastWinningItem = item;
+      document.getElementById("result-food-name").textContent = item.name;
+      document.getElementById("result-hero-img").src = getStoreMeta(item.name).img;
+      document.getElementById("result-location").textContent = `出沒生活圈：${item.location}`;
+      document.getElementById("result-distance").textContent = `距離你：約 ${formatDistance(item.name)}（${hasUserGPS ? "依你的 GPS" : "以太昌學區計"}）`;
+      const hTxt = (item.hunger || ["full"]).map(k => LABELS.hunger[k]).join("/");
+      const bTxt = (item.budget || ["mid"]).map(k => LABELS.budget[k]).join("/");
+      const pTxt = (item.people || ["solo"]).map(k => LABELS.people[k]).join("/");
+      document.getElementById("result-dims").textContent = `適合條件：${hTxt} · ${bTxt} · ${pTxt}`;
+      document.getElementById("result-note").textContent = `私房點評：${item.note}`;
+      document.getElementById("result-bgm").textContent = `配餐 BGM：${item.bgm}`;
+      document.getElementById("result-map-btn").href = buildGoogleMapsUrl(item.name);
 
-      resultVerdict.className = "result-verdict-pill";
-      if (item.tier === "super") {
-        resultVerdict.classList.add("badge-super");
-        resultVerdict.textContent = "🌟 畢生私藏超推！閉眼衝這家就對了";
-      } else if (item.tier === "warn") {
-        resultVerdict.classList.add("badge-warn");
-        resultVerdict.textContent = "💣 踩雷預警警報！確定要挑戰這家嗎？";
-      } else {
-        resultVerdict.classList.add("badge-safe");
-        resultVerdict.textContent = "👍 口袋私藏名單・安全不踩雷";
-      }
+      const v = document.getElementById("result-verdict");
+      v.className = "result-verdict-pill";
+      if (item.tier === "super") { v.classList.add("badge-super"); v.textContent = "🌟 畢生私藏超推！閉眼衝就對了"; }
+      else if (item.tier === "warn") { v.classList.add("badge-warn"); v.textContent = "💣 踩雷預警警報！確定要挑戰這家嗎？"; }
+      else { v.classList.add("badge-safe"); v.textContent = "👍 口袋私藏名單・安全不踩雷"; }
 
       resultModal.classList.remove("show");
       void resultModal.offsetWidth;
       resultModal.classList.add("show");
     }
 
-    spinBtn.addEventListener("click", spinWheel);
-    document.getElementById("close-modal-btn").addEventListener("click", () => {
-      resultModal.classList.remove("show");
+    document.getElementById("copy-share-btn").addEventListener("click", () => {
+      if (!lastWinningItem) return;
+      const shareText = `🍽️ 【食光點唱機】這餐決定吃：${lastWinningItem.name}！
+📍 地點：${lastWinningItem.location}
+💬 點評：${lastWinningItem.note}
+🗺️ 地圖導航：${buildGoogleMapsUrl(lastWinningItem.name)}`;
+      navigator.clipboard.writeText(shareText).then(() => {
+        showToast("✅ 已複製揪團文案，快貼到 LINE 群組！");
+      }).catch(() => {
+        showToast("⚠️ 複製失敗，請手動選取複製");
+      });
     });
+
+    spinBtn.addEventListener("click", spinWheel);
+    document.getElementById("close-modal-btn").addEventListener("click", () => resultModal.classList.remove("show"));
     document.getElementById("respin-btn").addEventListener("click", () => {
       resultModal.classList.remove("show");
       setTimeout(spinWheel, 250);
     });
 
-    // ==========================================
-    // 5. 背景 Canvas 微光粒子系統（支援 HiDPI 與餐期變色）
-    // ==========================================
+    // Canvas 背景微光粒子
     const bgCanvas = document.getElementById("ambient-canvas");
     const bgCtx = bgCanvas.getContext("2d");
-    let bgWidth = 0;
-    let bgHeight = 0;
+    let bgWidth = 0, bgHeight = 0;
     const particles = [];
-    const PARTICLE_COUNT = 48;
 
     function resizeBgCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      bgWidth = window.innerWidth;
-      bgHeight = window.innerHeight;
-      bgCanvas.width = Math.floor(bgWidth * dpr);
-      bgCanvas.height = Math.floor(bgHeight * dpr);
-      bgCanvas.style.width = `${bgWidth}px`;
-      bgCanvas.style.height = `${bgHeight}px`;
+      bgWidth = window.innerWidth; bgHeight = window.innerHeight;
+      bgCanvas.width = Math.floor(bgWidth * dpr); bgCanvas.height = Math.floor(bgHeight * dpr);
+      bgCanvas.style.width = `${bgWidth}px`; bgCanvas.style.height = `${bgHeight}px`;
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    for (let i = 0; i < 60; i++) {
       particles.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 2.2 + 0.8,
-        vy: Math.random() * 0.35 + 0.12,
-        vx: (Math.random() - 0.5) * 0.2,
-        alpha: Math.random() * 0.5 + 0.2,
-        phase: Math.random() * Math.PI * 2
+        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.5 + 1, vy: Math.random() * 0.4 + 0.15, vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.5 + 0.25, phase: Math.random() * Math.PI * 2
       });
     }
 
     function animateBg() {
       bgCtx.clearRect(0, 0, bgWidth, bgHeight);
       const c = MEAL_DATA[currentMealKey].particleColor;
-
       for (const p of particles) {
-        p.y -= p.vy;
-        p.x += p.vx;
-        p.phase += 0.015;
-
-        if (p.y < -10) {
-          p.y = bgHeight + 10;
-          p.x = Math.random() * bgWidth;
-        }
+        p.y -= p.vy; p.x += p.vx; p.phase += 0.015;
+        if (p.y < -10) { p.y = bgHeight + 10; p.x = Math.random() * bgWidth; }
         if (p.x < -10) p.x = bgWidth + 10;
         if (p.x > bgWidth + 10) p.x = -10;
-
         const a = Math.max(0.1, Math.min(0.85, p.alpha + Math.sin(p.phase) * 0.18));
         bgCtx.beginPath();
         bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -1701,11 +2198,12 @@
     }
 
     window.addEventListener("resize", resizeBgCanvas);
-
-    // 初始化啟動
     resizeBgCanvas();
     animateBg();
+    fetchHualienWeather();
     switchMeal("breakfast");
+    initMap();
+
   </script>
 </body>
 </html>
